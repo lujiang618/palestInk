@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  palest-ink:
+    build: .
+    container_name: palest-ink
+    restart: unless-stopped
+    ports:
+      - "8211:8211"
+    volumes:
+      # 持久化数据目录（笔记数据库和上传的文件）
+      - ./data:/app/data
+    environment:
+      - PORT=8211
+    networks:
+      - palest-ink-network
+
+networks:
+  palest-ink-network:
+    driver: bridge

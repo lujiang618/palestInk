@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>随笔记录</title>
+  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%234a9eff' rx='20' width='100' height='100'/><text x='50' y='70' font-size='65' text-anchor='middle' fill='white' font-family='Georgia,serif'>随</text></svg>">
+</head>
+<body>
+  <div class="container">
+    <!-- 侧边栏 -->
+    <aside class="sidebar">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="搜索随笔...">
+        <button id="newNoteBtn" class="btn-new-note" title="新建随笔">+</button>
+      </div>
+
+      <div class="nav-tabs">
+        <button class="tab-btn active" data-view="list">列表</button>
+        <button class="tab-btn" data-view="archive">归档</button>
+        <button class="tab-btn" data-view="tags">标签</button>
+        <button class="tab-btn" data-view="settings">设置</button>
+      </div>
+
+      <div id="noteList" class="note-list"></div>
+      <div id="archiveList" class="archive-list" style="display: none;"></div>
+      <div id="tagList" class="tag-list" style="display: none;"></div>
+      <div id="settingsPanel" class="settings-panel" style="display: none;"></div>
+    </aside>
+
+    <!-- 主编辑区 -->
+    <main class="editor">
+      <div class="editor-header">
+        <input type="text" id="noteTitle" placeholder="标题（可选）" class="title-input">
+        <div class="editor-actions">
+          <select id="templateSelect" class="template-select">
+            <option value="">选择模板</option>
+          </select>
+          <div class="tags-input-container">
+            <input type="text" id="noteTags" placeholder="标签，用逗号分隔" class="tags-input">
+            <div id="tagSuggestions" class="tag-suggestions"></div>
+          </div>
+          <button id="insertDividerBtn" class="btn btn-secondary" title="插入分隔线">|</button>
+          <button id="saveBtn" class="btn btn-primary">保存</button>
+          <button id="deleteBtn" class="btn btn-danger">删除</button>
+        </div>
+      </div>
+      <textarea id="noteContent" placeholder="开始记录你的想法..." class="content-area"></textarea>
+      <div class="editor-footer">
+        <span id="noteInfo"></span>
+        <span id="autoSaveInfo" class="auto-save-info"></span>
+      </div>
+    </main>
+  </div>
+
+  <!-- 新建/编辑弹窗 -->
+  <div id="noteModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modalTitle">新建随笔</h2>
+        <button class="modal-close" id="modalClose">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="text" id="modalNoteTitle" placeholder="标题（可选）" class="modal-title-input">
+        <div class="modal-toolbar">
+          <button id="modalInsertDividerBtn" class="btn btn-sm btn-secondary" title="插入分隔线">| 分隔线</button>
+        </div>
+        <textarea id="modalNoteContent" placeholder="开始记录你的想法..." class="modal-content-area"></textarea>
+        <div class="modal-footer-row">
+          <input type="text" id="modalNoteTags" placeholder="标签，用逗号分隔" class="modal-tags-input">
+          <div id="modalTagSuggestions" class="tag-suggestions"></div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button id="modalSaveBtn" class="btn btn-primary">保存</button>
+        <button id="modalCancelBtn" class="btn">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js?v=6"></script>
+</body>
+</html>

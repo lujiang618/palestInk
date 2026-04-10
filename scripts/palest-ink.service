@@ -1,0 +1,15 @@
+[Unit]
+Description=PalestInk 随笔记录程序
+After=network.target
+
+[Service]
+Type=simple
+User=%USER%
+WorkingDirectory=/home/dx/data/web/palestInk
+ExecStart=/usr/bin/node /home/dx/data/web/palestInk/server.js
+Restart=always
+RestartSec=10
+Environment=PORT=8211
+
+[Install]
+WantedBy=multi-user.target
